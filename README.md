@@ -8,6 +8,12 @@
 
 [Read the article](ARTICLE.md) · [Methodology](METHODOLOGY.md) · [Field notes](FIELD-NOTES.md) · [Country results](data/rates.csv)
 
+## Which stores surfaced in search?
+
+Seven storefronts appeared first at least once across 12 web searches. Ten appeared in the first three results, 15 in the first five and 25 in the first ten. These counts overlap. Of the 22 matched stores with assessable descriptions, 11 had at least one blank or title-only description. That affected **200 of 1,715 records (11.7%)** in their independently sampled catalogues.
+
+[Original discovery hosts](data/discovery-hosts.csv) · [120 follow-up results](data/search-results.csv) · [Search method and limits](METHODOLOGY.md#search-visibility) · [Verification script](scripts/verify_search.py)
+
 ## What we measured
 
 We sampled 5,942 candidate URLs across 60 storefronts in three Gulf markets. We looked for common product vocabulary across catalogues before choosing pages. This is a study of initial HTML responses in a selected panel. The data do not establish Google rankings, national prevalence or merchant feed rejection rates.
@@ -25,11 +31,12 @@ We set aside 97 records with several distinct descriptions in the main test. Amo
 
 ## Reproduce the results
 
-Run these commands in the repository root with Python 3.11 or later. The first two checks use the standard library. They operate offline.
+Run these commands in the repository root with Python 3.11 or later. The first three checks use the standard library. They operate offline.
 
 ```sh
 python scripts/verify_draw.py
 python scripts/report.py
+python scripts/verify_search.py
 python -m pip install -r requirements.txt
 python scripts/figures.py
 ```

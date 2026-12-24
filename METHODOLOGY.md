@@ -8,9 +8,28 @@ When a retailer publishes a product page, how much useful product information ap
 
 ## Selection and changes from the pilot
 
-We expanded the target from 30 to 60 storefronts and used catalogue overlap for product selection. We did not obtain comparable city-level Google positions. No search order enters the calculations. We used web searches about household goods, home accessories, furniture and consumer electronics in Abu Dhabi, Doha and Riyadh, supplemented with known local retailers. The panel is purposive. We screened for local catalogue paths and sufficient product-like URLs, then fixed 20 storefronts per market. Each domain appears once. The storefronts may have related owners or use the same commerce platform. Kuwait was unnecessary.
+We expanded the target from 30 to 60 storefronts and used catalogue overlap for product selection. We did not obtain comparable city-level Google positions. Search order did not determine the product draw or the main catalogue rates. We used web searches about household goods, home accessories, furniture and consumer electronics in Abu Dhabi, Doha and Riyadh, supplemented with known local retailers. The panel is purposive. We screened for local catalogue paths and sufficient product-like URLs, then fixed 20 storefronts per market. Each domain appears once. The storefronts may have related owners or use the same commerce platform. Kuwait was unnecessary.
 
 Markets describe the storefront or locale, not the shopper's location. The research computer did not simulate a local shopper. We retained mixed-language results. A market path, currency or sitemap listing on its own cannot establish current inventory, local delivery or checkout eligibility. Do not extrapolate to national markets.
+
+## Search visibility
+
+The [original discovery list](data/discovery-hosts.csv) preserves hostnames grouped by market and category. The category codes kitchenware, furniture, home and consumer correspond to the four query families in the [follow-up results](data/search-results.csv). The original list supports a membership check only. Its rows are sorted within each group and contain no original positions.
+
+On 24 December 2026 we ran each of the 12 English queries once through a general web search service. The CSV gives the exact wording and the first ten source URLs in returned order for each query. We included all page types and kept repeated hosts. We removed tracking parameters (msockid, trk and hc_location) and fragments for publication. The city was part of the query. We did not set a device or simulate a local search location. These are observations of source order, with no verified Google organic positions. A new search can yield different results.
+
+For each URL we lowercased the hostname, removed a leading www. and matched it to the same market in [storefronts](data/storefronts.csv). We kept other subdomains distinct. A match identifies the host even if the URL points to a different locale or a non-product page. The panel_market_match column is 1 for a match and 0 otherwise. There were 44 matches in 120 results across 11 queries. The Doha electronics search alone returned four pages from one shop at positions 1, 2, 3 and 5.
+
+| Market | Stores in first 10 | Stores with assessable records | Stores affected | Affected / assessed records |
+|---|---:|---:|---:|---:|
+| AE | 8 | 7 | 2 | 51 / 497 |
+| QA | 13 | 11 | 7 | 129 / 878 |
+| SA | 4 | 4 | 2 | 20 / 340 |
+| All | 25 | 22 | 11 | 200 / 1,715 |
+
+Each store counts once at its best position across queries. Seven appeared first, ten within three positions, 15 within five and 25 within ten. All 25 also appeared in the original discovery list. Because those searches helped select the panel, this overlap cannot measure general market visibility. The independent catalogue draw supplies the product counts. We cannot infer product rankings or an effect of description quality on visibility.
+
+Run [verify_search.py](scripts/verify_search.py) offline to check both lists, the cumulative counts and the catalogue comparison.
 
 ## From catalogues to a draw
 
